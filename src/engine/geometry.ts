@@ -1223,7 +1223,12 @@ export function sampleTextTargets(
     ctx.fillText(nm, cw / 2, ch * 0.72);
   }
 
-  const img = ctx.getImageData(0, 0, cw, ch).data;
+  let img: Uint8ClampedArray;
+  try {
+    img = ctx.getImageData(0, 0, cw, ch).data;
+  } catch {
+    return [];
+  }
   const candidates: Vec3[] = [];
   const step = 2;
   for (let y = 0; y < ch; y += step) {

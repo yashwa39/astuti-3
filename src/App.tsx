@@ -367,11 +367,17 @@ export default function App() {
     orbitRef.current.targetPointerY = 0;
   };
 
-  const handleWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    const o = orbitRef.current;
-    o.targetZoom = Math.max(0.72, Math.min(1.65, o.targetZoom - e.deltaY * 0.0012));
-  };
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const o = orbitRef.current;
+      o.targetZoom = Math.max(0.72, Math.min(1.65, o.targetZoom - e.deltaY * 0.0012));
+    };
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    return () => canvas.removeEventListener('wheel', onWheel);
+  }, []);
 
   const showCodePanel = stage === 'full_film';
   const displayCanvasHint = !hasStartedOnce && stage === 'full_film' && time < 0.05;
@@ -411,7 +417,6 @@ export default function App() {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onPointerLeave={handlePointerLeave}
-              onWheel={handleWheel}
               className="h-full w-full cursor-grab object-cover active:cursor-grabbing touch-none"
               aria-label="Interactive point-cloud lily bouquet canvas — drag to orbit, click for sparkles, scroll to zoom"
             />

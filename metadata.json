@@ -1,0 +1,6 @@
+{
+  "name": "A Bouquet for My Mommy",
+  "description": "An interactive botanical bouquet and heartfelt Happy New Year 2027 letter crafted for Mom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
